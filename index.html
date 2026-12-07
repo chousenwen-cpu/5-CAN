@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1668c8">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪷%3C/text%3E%3C/svg%3E">
 <title>每日修學 · 八一修法</title>
 <style>
 :root{--bg:#e9eef5;--card:#fff;--ink:#1d2733;--mute:#6b7785;--hd:#1668c8;--acc:#c9731a;--line:#d3dce8;--fill:#f1f4f8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -47,13 +44,6 @@ textarea.in{resize:vertical}
 #pl iframe,#pl video{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
 #pl audio{width:100%}
 a{color:var(--hd)}
-html{-webkit-text-size-adjust:100%}
-#ph{min-height:100dvh}
-.b,.pb{min-height:42px}
-.hint{font-size:14px}.g{font-size:13px}
-.nx{background:var(--fill);border-radius:10px;padding:4px 8px;margin:6px -8px;outline:1px solid var(--acc)}
-.ph>span{display:flex;gap:6px}
-button:focus-visible,.in:focus-visible,.tt:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -65,8 +55,8 @@ button:focus-visible,.in:focus-visible,.tt:focus-visible,a:focus-visible{outline
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var APP_VERSION="2026-12-07.2";
-var FEEDBACK_URL=""; /* 填 mailto:你的信箱 或 https://github.com/帳號/倉庫/issues 或 Google 表單網址 */
+var APP_VERSION="2026-12-07.3";
+var FEEDBACK_URL="https://github.com/chousenwen-cpu/5-CAN/issues"; /* 填 mailto:你的信箱 或 https://github.com/帳號/倉庫/issues 或 Google 表單網址 */
 var SCH=[
 {id:"san",n:"三論宗",d:"空觀・中道",j:["大般若經"],l:["中論","百論","十二門論"]},
 {id:"fa",n:"法相宗",d:"唯識・百法",j:["解深密經"],l:["成唯識論","瑜伽師地論"]},
@@ -86,7 +76,7 @@ var PRE={jing:{"早課":U("MuxxS5RTAnc"),"無量壽經（圓教法本）":U("5_L
 var JING=[{s:"04:00",n:"早課"},{s:"05:00",n:"無量壽經（圓教法本）"},{s:"06:00",n:"佛說阿彌陀經"},{s:"08:00",n:"五會地鐘念佛"},{s:"12:00",n:"普賢行願品"},{s:"19:00",n:"單日晚課"},{s:"19:00",n:"雙日晚課"},{s:"20:00",n:"五會地鐘念佛"}];
 var S={};try{S=JSON.parse(localStorage.getItem("z9"))||{}}catch(e){}
 ["lib","plans","cust","add","pick","my","txt"].forEach(function(k){S[k]=S[k]||{}});
-SCH.forEach(function(s){
+function initS(s){
  CAT.forEach(function(c){s[c[0]]=s[c[0]]||[]});
  S.lib[s.id]=S.lib[s.id]||{};Object.keys(PRE[s.id]||{}).forEach(function(k){if(S.lib[s.id][k]===undefined)S.lib[s.id][k]=PRE[s.id][k]});
  if(!S.plans[s.id])S.plans[s.id]={};
@@ -94,17 +84,15 @@ SCH.forEach(function(s){
  S.add[s.id]=S.add[s.id]||{};S.pick[s.id]=S.pick[s.id]||{};
  if(!S.cust[s.id])S.cust[s.id]=s.id==="jing"?["五會地鐘念佛"]:[];
  if(!S.my[s.id])S.my[s.id]=s.id==="jing"?["無量壽經（圓教法本）","佛說阿彌陀經","普賢行願品","淨修捷要"]:[];
-});
-var V={sch:null,tab:0,plan:"一般"},wlk=null;
-function wl(){
- if(!S.auto){if(wlk){wlk.release().catch(function(){});wlk=null}return}
- if(!navigator.wakeLock||document.visibilityState!=="visible"||(wlk&&!wlk.released))return;
- navigator.wakeLock.request("screen").then(function(l){wlk=l}).catch(function(){})}
-document.addEventListener("visibilitychange",wl);
+}
+SCH.forEach(initS);
+S.custom=S.custom||{};S.order=S.order||SCH.map(function(s){return s.id});
+Object.keys(S.custom).forEach(function(k){initS(S.custom[k])});
+var V={sch:null,tab:0,plan:"一般"},fired={};
 function sv(){try{localStorage.setItem("z9",JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function sch(id){return SCH.filter(function(x){return x.id===id})[0]}
-function mine(sid,n){return S.cust[sid].indexOf(n)>=0||CAT.some(function(c){return(S.add[sid][c[0]]||[]).indexOf(n)>=0})}
+function sch(id){return SCH.filter(function(x){return x.id===id})[0]||S.custom[id]}
+function schools(){return S.order.map(sch).filter(Boolean)}
 function cands(s,c){return s[c].concat(S.add[s.id][c]||[])}
 function names(s){
  var a=S.my[s.id].concat(Object.keys(S.pick[s.id]).map(function(k){return S.pick[s.id][k]}),RITES,S.cust[s.id]);
@@ -114,36 +102,30 @@ function cmp(a,b){return a.s<b.s?-1:a.s>b.s?1:0}
 function ok(n,d){var w=d.getDay(),t=d.getDate();
  if(n.indexOf("單日")===0)return t%2===1;if(n.indexOf("雙日")===0)return t%2===0;
  if(n.indexOf("週六")===0)return w===6;if(n.indexOf("週日")===0)return w===0;return true}
-function yid(u){var m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:""}
-function safe(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:""}
-function yt(u){var m=String(u).match(/[?&#](?:t|start)=(\d+)/);return m?m[1]:""}
+function yid(u){var m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:""}
 function play(sid,n){
- var raw=(S.lib[sid]||{})[n],u=safe(raw),pl=$("pl"),h='<div class="ph"><b>'+esc(n)+'</b><button class="b" data-x="1" aria-label="關閉播放">✕</button></div>',y=u?yid(u):"";
- if(!raw)h+='<div class="hint">這一項還沒有設定連結</div>';else if(!u)h+='<div class="hint">連結需以 http:// 或 https:// 開頭</div>';
- else if(y)h+='<iframe src="https://www.youtube-nocookie.com/embed/'+y+'?autoplay=1&rel=0&playsinline=1'+(yt(u)?'&start='+yt(u):'')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" title="'+esc(n)+'" allowfullscreen></iframe><div class="hint">沒有畫面？<a href="'+esc(u)+'" target="_blank" rel="noopener">在 YouTube 開啟</a></div>';
+ var u=(S.lib[sid]||{})[n],pl=$("pl"),h='<div class="ph"><b>'+esc(n)+'</b><button class="b" data-x="1">✕</button></div>',y=u?yid(u):"";
+ if(!u)h+='<div class="hint">這一項還沒有設定連結</div>';
+ else if(y)h+='<iframe src="https://www.youtube-nocookie.com/embed/'+y+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="hint">沒有畫面？<a href="'+esc(u)+'" target="_blank" rel="noopener">在 YouTube 開啟</a></div>';
  else if(/\.(mp4|webm|m3u8)(\?|$)/i.test(u))h+='<video controls autoplay playsinline src="'+esc(u)+'"></video>';
  else if(/\.(mp3|m4a|wav|ogg|aac|flac)(\?|$)/i.test(u))h+='<audio controls autoplay src="'+esc(u)+'"></audio>';
  else h+='<a href="'+esc(u)+'" target="_blank" rel="noopener">開啟連結</a>';
  pl.innerHTML=h;pl.hidden=false}
 function row(sid,n,chk){var u=S.lib[sid][n]||"";
- return '<div class="r"><div class="rt"><b>'+esc(n)+'</b>'+(ok(n,new Date())?'':'<i class="g">今日不適用</i>')+'<button class="b" data-r="'+esc(n)+'" aria-label="經本">📖</button><button class="b" data-p="'+esc(n)+'" aria-label="播放">▶</button>'+(mine(sid,n)?'<button class="b" data-del="'+esc(n)+'" aria-label="刪除">🗑</button>':'')+'</div><input class="in" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="音頻／影片網址" value="'+esc(u)+'" data-u="'+esc(n)+'"><textarea class="in" rows="2" placeholder="經本：貼上網址或經文文字" data-t="'+esc(n)+'">'+esc((S.txt[sid]||{})[n]||"")+'</textarea>'+(chk?'<label class="g"><input type="checkbox" data-my="'+esc(n)+'"'+(S.my[sid].indexOf(n)>=0?' checked':'')+'> 加入我的功課</label>':'')+'</div>'}
+ return '<div class="r"><div class="rt"><b>'+esc(n)+'</b>'+(ok(n,new Date())?'':'<i class="g">今日不適用</i>')+'<button class="b" data-r="'+esc(n)+'">📖</button><button class="b" data-p="'+esc(n)+'">▶</button></div><input class="in" placeholder="音頻／影片網址" value="'+esc(u)+'" data-u="'+esc(n)+'"><textarea class="in" rows="2" placeholder="經本：貼上網址或經文文字" data-t="'+esc(n)+'">'+esc((S.txt[sid]||{})[n]||"")+'</textarea>'+(chk?'<label class="g"><input type="checkbox" data-my="'+esc(n)+'"'+(S.my[sid].indexOf(n)>=0?' checked':'')+'> 加入我的功課</label>':'')+'</div>'}
 function addRow(){var h='<div class="pr"><select id="ac" class="in" style="flex:none;width:92px">';
  CAT.concat([["g","功課"]]).forEach(function(c){h+='<option value="'+c[0]+'">'+c[1].replace("一","")+'</option>'});
- return h+'</select><input id="cn" class="in" placeholder="新增項目名稱"><button class="b" data-cadd="1" aria-label="新增">＋</button></div>'}
-function autoBtn(){return '<button class="pb" data-auto="1">到時間自動播放：'+(S.auto?"開":"關")+'（需保持此頁開啟'+(S.auto&&navigator.wakeLock?'，螢幕不會自動熄滅':'')+'）</button>'}
-function tl(){
- if(!S.act)return"";
- var a=S.act,d=new Date(),hm=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2),h="",nx=0;
- S.plans[a.sch][a.plan].slice().sort(cmp).forEach(function(e){
-  if(!ok(e.n,d))return;var f=!nx&&e.s>=hm;if(f)nx=1;
-  h+='<div class="pr'+(f?' nx':'')+'"><span class="tm">'+e.s+'</span><span class="fl">'+esc(e.n)+(f?' <i class="g">接下來</i>':'')+'</span><button class="b" data-tp="'+esc(e.n)+'" aria-label="播放">▶</button></div>'});
- return h||'<div class="hint">今天沒有排入課程</div>'}
+ return h+'</select><input id="cn" class="in" placeholder="新增項目名稱"><button class="b" data-cadd="1">＋</button></div>'}
+function autoBtn(){return '<button class="pb" data-auto="1">到時間自動播放：'+(S.auto?"開":"關")+'（需保持此頁開啟）</button>'}
 function home(){
- var h='<div class="tk"><div>'+TK.map(function(t){return '<p>'+t+'</p>'}).join("")+'</div></div><div class="sec">① 選擇宗派（八一修法）</div><div class="g8">';
- SCH.forEach(function(x){h+='<button class="cd" data-s="'+x.id+'"><b>'+x.n+'</b><span>'+x.d+'</span></button>'});
+ var h='<div class="tk"><div>'+TK.map(function(t){return '<p>'+t+'</p>'}).join("")+'</div></div><div class="sec">① 選擇宗派（八一修法）</div>'+(V.adding?'<div class="card"><input id="nn" class="in" placeholder="宗派名稱"><input id="nd" class="in" style="margin-top:6px" placeholder="簡述（選填）"><div class="pr"><button class="b" data-nadd="1">新增</button><button class="b" data-ncan="1">取消</button></div></div>':'')+'<div class="g8">';
+ schools().forEach(function(x){h+='<button class="cd" data-s="'+x.id+'"><b>'+esc(x.n)+'</b><span>'+esc(x.d||"")+'</span></button>'});var nf=10-S.order.length;if(nf>0)h+='<button class="cd" data-new="1" style="border-style:dashed"><b>＋</b><span>自訂宗派（還可加 '+nf+' 個）</span></button>';else h+='<div class="hint" style="grid-column:1/-1">已滿 10 宗；要新增請先在宗派頁「移除此宗」</div>';
  h+='</div>';
- if(S.act){var a=S.act,d=new Date();
-  h+='<div class="sec">今日課表｜'+sch(a.sch).n+'・'+a.plan+'</div><div class="hint">'+(d.getMonth()+1)+'月'+d.getDate()+'日　週'+"日一二三四五六".charAt(d.getDay())+'　'+(d.getDate()%2?"單日":"雙日")+'</div><div class="card" id="tl">'+tl()+'</div>'+autoBtn();
+ if(S.act){var a=S.act,d=new Date(),any=0;
+  h+='<div class="sec">今日課表｜'+sch(a.sch).n+'・'+a.plan+'</div><div class="card">';
+  S.plans[a.sch][a.plan].slice().sort(cmp).forEach(function(e){if(!ok(e.n,d))return;any=1;h+='<div class="pr"><span class="tm">'+e.s+'</span><span class="fl">'+esc(e.n)+'</span><button class="b" data-tp="'+esc(e.n)+'">▶</button></div>'});
+  if(!any)h+='<div class="hint">今天沒有排入課程</div>';
+  h+='</div>'+autoBtn();
  }else h+='<div class="hint">進入宗派，在「日課表」按「設為今日採用」，這裡就會出現今日課表。</div>';
  return h+'<div class="hint">資料只存在這台裝置的瀏覽器；朋友修改不會影響你。</div><div class="sec">備份／還原</div><div class="hint">按「產生備份」，把文字複製到 LINE 或備忘錄保存；換手機時貼回下方，按「還原」。</div><textarea id="bkt" class="in" rows="4" placeholder="備份文字"></textarea><div class="pr"><button class="b" data-bkup="1">產生備份</button><button class="b" data-rest="1">還原</button></div><div class="sec">更新與回饋</div><div class="hint">版本 '+APP_VERSION+'</div><div class="pr"><button class="b" data-upd="1">檢查更新</button></div><div id="upd" class="hint"></div><textarea id="fbt" class="in" rows="3" placeholder="寫下意見或建議"></textarea><div class="pr"><button class="b" data-fb="1">意見回饋</button></div>'}
 function school(s){
@@ -153,8 +135,9 @@ function school(s){
  if(V.tab===0){
   h+='<div class="hint">八一修法：各選一項專修；可在下方新增自己的項目</div><div class="r"><div class="rt"><b class="lb">一宗</b><span>'+s.n+'</span></div></div>';
   CAT.forEach(function(c){var o=cands(s,c[0]),p=S.pick[s.id][c[0]]||"";
-   h+='<div class="r"><div class="rt"><b class="lb">'+c[1]+'</b><select class="in" data-pk="'+c[0]+'"><option value="">（未選）</option>'+o.map(function(n){return '<option'+(n===p?' selected':'')+'>'+esc(n)+'</option>'}).join("")+'</select>'+(p?'<button class="b" data-r="'+esc(p)+'" aria-label="經本">📖</button><button class="b" data-p="'+esc(p)+'" aria-label="播放">▶</button>'+(mine(s.id,p)?'<button class="b" data-del="'+esc(p)+'" aria-label="刪除">🗑</button>':''):'')+'</div>'+(p?'<input class="in" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="貼上音頻／影片網址" value="'+esc(S.lib[s.id][p]||"")+'" data-u="'+esc(p)+'"><textarea class="in" rows="2" placeholder="經本：貼上網址或經文文字" data-t="'+esc(p)+'">'+esc((S.txt[s.id]||{})[p]||"")+'</textarea>':'')+'</div>'});
+   h+='<div class="r"><div class="rt"><b class="lb">'+c[1]+'</b><select class="in" data-pk="'+c[0]+'"><option value="">（未選）</option>'+o.map(function(n){return '<option'+(n===p?' selected':'')+'>'+esc(n)+'</option>'}).join("")+'</select>'+(p?'<button class="b" data-r="'+esc(p)+'">📖</button><button class="b" data-p="'+esc(p)+'">▶</button>':'')+'</div>'+(p?'<input class="in" placeholder="貼上音頻／影片網址" value="'+esc(S.lib[s.id][p]||"")+'" data-u="'+esc(p)+'"><textarea class="in" rows="2" placeholder="經本：貼上網址或經文文字" data-t="'+esc(p)+'">'+esc((S.txt[s.id]||{})[p]||"")+'</textarea>':'')+'</div>'});
   h+=addRow();
+  h+=manage(s);
  }else if(V.tab===1){
   [["j","經"],["l","論"],["y","要"]].forEach(function(c){var o=cands(s,c[0]);h+='<div class="sec">'+c[1]+'</div>';if(!o.length)h+='<div class="hint">（尚無，可在下方新增）</div>';o.forEach(function(n){h+=row(s.id,n,1)})});
   h+=addRow();
@@ -170,14 +153,18 @@ function school(s){
   h+='<div class="chips">';PLANS.forEach(function(p){h+='<button class="'+(V.plan===p?"on":"")+'" data-pl="'+p+'">'+p+'</button>'});h+='</div>';
   h+='<div class="hint">「'+V.plan+'」日課表：選時間與功課，連結沿用前面設定的</div>';
   arr.map(function(e,i){return{e:e,i:i}}).sort(function(a,b){return cmp(a.e,b.e)}).forEach(function(o){
-   h+='<div class="pr"><input type="time" class="tt" value="'+o.e.s+'" data-ts="'+o.i+'"><select class="in" data-sn="'+o.i+'">'+nm.map(function(n){return '<option'+(n===o.e.n?' selected':'')+'>'+esc(n)+'</option>'}).join("")+'</select><button class="b" data-p2="'+o.i+'" aria-label="播放">▶</button><button class="b" data-d="'+o.i+'" aria-label="刪除此行">✕</button></div>'});
+   h+='<div class="pr"><input type="time" class="tt" value="'+o.e.s+'" data-ts="'+o.i+'"><select class="in" data-sn="'+o.i+'">'+nm.map(function(n){return '<option'+(n===o.e.n?' selected':'')+'>'+esc(n)+'</option>'}).join("")+'</select><button class="b" data-p2="'+o.i+'">▶</button><button class="b" data-d="'+o.i+'">✕</button></div>'});
   h+='<button class="pb" data-add="1">＋ 新增一項</button><button class="pb" data-act="1">'+(isA?"✔ 今日採用中":"設為今日採用")+'</button>'+autoBtn();
  }
  return h}
-function read(n){var t=(S.txt[V.sch]||{})[n]||"",r=$("rd"),h='<div class="ph"><b>'+esc(n)+' 經本</b><span><button class="b" data-fs="-1" aria-label="縮小字體">A−</button><button class="b" data-fs="1" aria-label="放大字體">A＋</button><button class="b" data-xr="1" aria-label="關閉經本">✕</button></span></div>';
+function manage(s){var h='<div class="sec">管理宗派</div>';
+ if(S.custom[s.id])h+='<div class="pr"><input id="rn" class="in" value="'+esc(s.n)+'"><button class="b" data-ren="1">改名</button></div>';
+ h+=V.del===s.id?'<div class="hint">確定移除「'+esc(s.n)+'」？'+(S.custom[s.id]?'此宗的連結與日課表會一併刪除。':'')+'移除後可再新增一個自訂宗派。</div><div class="pr"><button class="b" data-dyes="1">確定移除</button><button class="b" data-dno="1">取消</button></div>':'<button class="pb" data-del2="1">移除此宗</button>';
+ return h}
+function read(n){var t=(S.txt[V.sch]||{})[n]||"",r=$("rd"),h='<div class="ph"><b>'+esc(n)+' 經本</b><button class="b" data-xr="1">✕</button></div>';
  if(!t)h+='<div class="hint">還沒有經本，請先貼上網址或經文文字</div>';
- else if(/^https?:\/\/\S+$/i.test(t.trim()))h+='<a href="'+esc(t.trim())+'" target="_blank" rel="noopener">開啟經本</a>';
- else h+='<div class="tx" style="font-size:'+(S.fs||18)+'px">'+esc(t)+'</div>';
+ else if(t.trim().indexOf("http")===0)h+='<a href="'+esc(t.trim())+'" target="_blank" rel="noopener">開啟經本</a>';
+ else h+='<div class="tx">'+esc(t)+'</div>';
  r.innerHTML=h;r.hidden=false}
 function render(){
  var s=V.sch?sch(V.sch):null;
@@ -191,8 +178,8 @@ document.addEventListener("click",function(e){
  else if(e.target.id==="sv"){if(document.activeElement)document.activeElement.blur();sv();var sb=e.target;sb.textContent="已存檔 ✓";setTimeout(function(){sb.textContent="存檔"},1500)}
  else if((v=g(e,"data-r"))!==null)read(v);
  else if(g(e,"data-xr")!==null){$("rd").innerHTML="";$("rd").hidden=true}
- else if(g(e,"data-bkup")!==null){var bb=$("bkt"),ub=$("upd");bb.value=JSON.stringify(S);bb.focus();bb.select();if(navigator.clipboard)navigator.clipboard.writeText(bb.value).then(function(){ub.textContent="已複製到剪貼簿，可貼到 LINE 或備忘錄"}).catch(function(){})}
- else if(g(e,"data-rest")!==null){try{var o=JSON.parse($("bkt").value);if(o&&o.lib&&o.plans){if(confirm("還原會覆蓋這台裝置目前的資料，確定嗎？")){S=o;sv();location.reload()}}else $("bkt").value="格式錯誤，請貼上完整備份文字"}catch(er){$("bkt").value="格式錯誤，請貼上完整備份文字"}}
+ else if(g(e,"data-bkup")!==null){var bb=$("bkt");bb.value=JSON.stringify(S);bb.focus();bb.select()}
+ else if(g(e,"data-rest")!==null){try{var o=JSON.parse($("bkt").value);if(o&&o.lib&&o.plans){S=o;sv();location.reload()}else $("bkt").value="格式錯誤，請貼上完整備份文字"}catch(er){$("bkt").value="格式錯誤，請貼上完整備份文字"}}
  else if((v=g(e,"data-tab"))!==null){V.tab=+v;render()}
  else if((v=g(e,"data-pl"))!==null){V.plan=v;render()}
  else if((v=g(e,"data-p"))!==null)play(V.sch,v);
@@ -201,10 +188,9 @@ document.addEventListener("click",function(e){
  else if((v=g(e,"data-d"))!==null){S.plans[V.sch][V.plan].splice(+v,1);sv();render()}
  else if(g(e,"data-add")!==null){S.plans[V.sch][V.plan].push({s:"12:00",n:names(sch(V.sch))[0]});sv();render()}
  else if(g(e,"data-act")!==null){S.act={sch:V.sch,plan:V.plan};sv();render()}
- else if(g(e,"data-auto")!==null){S.auto=!S.auto;sv();wl();render()}
+ else if(g(e,"data-auto")!==null){S.auto=!S.auto;sv();render()}
  else if(g(e,"data-cadd")!==null){var c=$("ac").value,n=$("cn").value.trim();
-  if(n){var sc=sch(V.sch),dp=names(sc).concat(CAT.reduce(function(a,k){return a.concat(cands(sc,k[0]))},[])).indexOf(n)>=0;
-  if(dp){$("cn").value="";$("cn").placeholder="已有同名項目"}else{if(c==="g")S.cust[V.sch].push(n);else(S.add[V.sch][c]=S.add[V.sch][c]||[]).push(n);sv();render()}}}
+  if(n){if(c==="g")S.cust[V.sch].push(n);else(S.add[V.sch][c]=S.add[V.sch][c]||[]).push(n);sv();render()}}
  else if(g(e,"data-upd")!==null){var ud=$("upd");ud.textContent="檢查中…";fetch(location.pathname+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var APP_VERSION="([^"]+)"/);if(m&&m[1]!==APP_VERSION)ud.innerHTML='有新版本 '+esc(m[1])+'　<button class="b" data-go="'+esc(m[1])+'">立即更新</button>';else ud.textContent="已是最新版（"+APP_VERSION+"）"}).catch(function(){ud.textContent="目前無法連線檢查（此功能要在放到 GitHub 的網站上使用）"})}
  else if((v=g(e,"data-go"))!==null){sv();location.href=location.pathname+"?v="+encodeURIComponent(v)}
  else if(g(e,"data-fb")!==null){var tx=($("fbt").value||"").trim(),ux=$("upd");
@@ -213,13 +199,13 @@ document.addEventListener("click",function(e){
   else{var sj="修學APP意見回饋 "+APP_VERSION,bd=tx+"\n\n版本："+APP_VERSION,q="title="+encodeURIComponent(sj)+"&body="+encodeURIComponent(bd),fu=FEEDBACK_URL;
    if(fu.indexOf("mailto:")===0)fu+="?subject="+encodeURIComponent(sj)+"&body="+encodeURIComponent(bd);else if(fu.indexOf("github.com")>=0)fu+="/new?"+q;
    window.open(fu,"_blank")}}
- else if((v=g(e,"data-fs"))!==null){S.fs=Math.max(14,Math.min(36,(S.fs||18)+(+v)*2));sv();var rx=document.querySelector("#rd .tx");if(rx)rx.style.fontSize=S.fs+"px"}
- else if((v=g(e,"data-del"))!==null){if(confirm("刪除「"+v+"」？連結、經本與日課表中的這一項也會一併移除。")){var q=V.sch;
-  S.cust[q]=S.cust[q].filter(function(n){return n!==v});
-  CAT.forEach(function(c){S.add[q][c[0]]=(S.add[q][c[0]]||[]).filter(function(n){return n!==v});if(S.pick[q][c[0]]===v)S.pick[q][c[0]]=""});
-  S.my[q]=S.my[q].filter(function(n){return n!==v});
-  PLANS.forEach(function(pn){S.plans[q][pn]=S.plans[q][pn].filter(function(x){return x.n!==v})});
-  delete S.lib[q][v];if(S.txt[q])delete S.txt[q][v];sv();render()}}
+ else if(g(e,"data-new")!==null){V.adding=true;render()}
+ else if(g(e,"data-ncan")!==null){V.adding=false;render()}
+ else if(g(e,"data-nadd")!==null){var nn=$("nn").value.trim();if(nn&&S.order.length<10){var cid="c"+Date.now();S.custom[cid]={id:cid,n:nn,d:$("nd").value.trim()||"自訂"};initS(S.custom[cid]);S.order.push(cid);V.adding=false;sv();render()}}
+ else if(g(e,"data-ren")!==null){var rn=$("rn").value.trim();if(rn){S.custom[V.sch].n=rn;sv();render()}}
+ else if(g(e,"data-del2")!==null){V.del=V.sch;render()}
+ else if(g(e,"data-dno")!==null){V.del=null;render()}
+ else if(g(e,"data-dyes")!==null){var did=V.sch;S.order=S.order.filter(function(k){return k!==did});if(S.custom[did]){delete S.custom[did];["lib","plans","cust","add","pick","my","txt"].forEach(function(k){delete S[k][did]})}if(S.act&&S.act.sch===did)S.act=null;V.sch=null;V.del=null;sv();render()}
  else if(g(e,"data-x")!==null){$("pl").innerHTML="";$("pl").hidden=true}
 });
 document.addEventListener("change",function(e){
@@ -231,19 +217,13 @@ document.addEventListener("change",function(e){
  else if((v=t.getAttribute("data-ts"))!==null){S.plans[V.sch][V.plan][+v].s=t.value;sv();render()}
  else if((v=t.getAttribute("data-sn"))!==null){S.plans[V.sch][V.plan][+v].n=t.value;sv()}
 });
-document.addEventListener("keydown",function(e){
- if(e.key==="Enter"&&e.target.id==="cn"&&!e.isComposing){e.preventDefault();var b=document.querySelector("[data-cadd]");if(b)b.click()}});
-var last=Date.now();
 setInterval(function(){
- var now=Date.now(),lo=Math.max(last,now-6e5),d=new Date(),hit=null;last=now;
- if($("tl"))$("tl").innerHTML=tl();
  if(!S.auto||!S.act)return;
- S.plans[S.act.sch][S.act.plan].forEach(function(e){
-  var p=String(e.s).split(":"),t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+p[0],+p[1]).getTime();
-  if(t>lo&&t<=now&&ok(e.n,d)&&(!hit||t>=hit.t))hit={t:t,n:e.n}});
- if(hit)play(S.act.sch,hit.n)
+ var d=new Date(),m=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+ S.plans[S.act.sch][S.act.plan].forEach(function(e,i){var k=d.toDateString()+m+i;
+  if(e.s===m&&ok(e.n,d)&&!fired[k]){fired[k]=1;play(S.act.sch,e.n)}})
 },20000);
-render();wl();
+render();
 })();
 </script>
 </body>
