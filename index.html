@@ -55,7 +55,7 @@ a{color:var(--hd)}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var APP_VERSION="2026-12-07.5";
+var APP_VERSION="2026-12-07.6";
 var FEEDBACK_URL="https://github.com/chousenwen-cpu/5-CAN/issues"; /* 填 mailto:你的信箱 或 https://github.com/帳號/倉庫/issues 或 Google 表單網址 */
 var SCH=[
 {id:"san",n:"三論宗",d:"空觀・中道",j:["大般若經"],l:["中論","百論","十二門論"]},
@@ -93,6 +93,8 @@ function sv(){try{localStorage.setItem("z9",JSON.stringify(S))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sch(id){return SCH.filter(function(x){return x.id===id})[0]||S.custom[id]}
 function schools(){return S.order.map(sch).filter(Boolean)}
+var UP1="",UP2="";function u1(h){UP1=h;if($("upd"))$("upd").innerHTML=h}
+function u2(h){UP2=h;if($("upd2"))$("upd2").innerHTML=h}
 function each(o,f){Object.keys(o||{}).forEach(function(k){f(k,o[k])})}
 function applyD(D){
  (D.schools||[]).forEach(function(d){
@@ -112,8 +114,9 @@ function applyD(D){
 function loadD(btn){
  return fetch("defaults.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){
   var ch=D.version!==S.dver;applyD(D);S.dver=D.version||S.dver;sv();
-  if(ch){render();if(btn&&$("upd"))$("upd").textContent="預設資料已更新："+S.dver}
- }).catch(function(){})}
+  if(btn)UP2="資料：已更新為 "+S.dver+"（你改過的連結和經本不會被蓋掉）";
+  if(ch)render();if(btn)u2(UP2);
+ }).catch(function(){if(btn)u2("資料：無法讀取 defaults.json（請確認已上傳，且是從 GitHub 網址開啟）")})}
 function cands(s,c){return s[c].concat(S.add[s.id][c]||[])}
 function names(s){
  var a=S.my[s.id].concat(Object.keys(S.pick[s.id]).map(function(k){return S.pick[s.id][k]}),RITES,S.cust[s.id]);
@@ -148,7 +151,7 @@ function home(){
   if(!any)h+='<div class="hint">今天沒有排入課程</div>';
   h+='</div>'+autoBtn();
  }else h+='<div class="hint">進入宗派，在「日課表」按「設為今日採用」，這裡就會出現今日課表。</div>';
- return h+'<div class="hint">資料只存在這台裝置的瀏覽器；朋友修改不會影響你。</div><div class="sec">備份／還原</div><div class="hint">按「產生備份」，把文字複製到 LINE 或備忘錄保存；換手機時貼回下方，按「還原」。</div><textarea id="bkt" class="in" rows="4" placeholder="備份文字"></textarea><div class="pr"><button class="b" data-bkup="1">產生備份</button><button class="b" data-rest="1">還原</button></div><div class="sec">更新與回饋</div><div class="hint">版本 '+APP_VERSION+'　資料 '+(S.dver||"內建")+'</div><div class="pr"><button class="b" data-upd="1">檢查更新</button></div><div id="upd" class="hint"></div><textarea id="fbt" class="in" rows="3" placeholder="寫下意見或建議"></textarea><div class="pr"><button class="b" data-fb="1">意見回饋</button></div>'}
+ return h+'<div class="hint">資料只存在這台裝置的瀏覽器；朋友修改不會影響你。</div><div class="sec">備份／還原</div><div class="hint">按「產生備份」，把文字複製到 LINE 或備忘錄保存；換手機時貼回下方，按「還原」。</div><textarea id="bkt" class="in" rows="4" placeholder="備份文字"></textarea><div class="pr"><button class="b" data-bkup="1">產生備份</button><button class="b" data-rest="1">還原</button></div><div class="sec">更新與回饋</div><div class="hint">版本 '+APP_VERSION+'　資料 '+(S.dver||"內建")+'</div><div class="pr"><button class="b" data-upd="1">檢查更新</button></div><div id="upd" class="hint">'+UP1+'</div><div id="upd2" class="hint">'+UP2+'</div><textarea id="fbt" class="in" rows="3" placeholder="寫下意見或建議"></textarea><div class="pr"><button class="b" data-fb="1">意見回饋</button></div>'}
 function school(s){
  var h='<div class="seg">';
  ["① 八一修法","② 經典","③ 我的功課","④ 日課表"].forEach(function(t,i){h+='<button class="'+(V.tab===i?"on":"")+'" data-tab="'+i+'">'+t+'</button>'});
@@ -212,7 +215,7 @@ document.addEventListener("click",function(e){
  else if(g(e,"data-auto")!==null){S.auto=!S.auto;sv();render()}
  else if(g(e,"data-cadd")!==null){var c=$("ac").value,n=$("cn").value.trim();
   if(n){if(c==="g")S.cust[V.sch].push(n);else(S.add[V.sch][c]=S.add[V.sch][c]||[]).push(n);sv();render()}}
- else if(g(e,"data-upd")!==null){var ud=$("upd");ud.textContent="檢查中…";loadD(1);fetch(location.href.split("#")[0].split("?")[0]+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){var m=t.match(/var APP_VERSION="([^"]+)"/);if(m&&m[1]!==APP_VERSION)ud.innerHTML='有新版本 '+esc(m[1])+'　<button class="b" data-go="'+esc(m[1])+'">立即更新</button>';else ud.textContent="已是最新版（"+APP_VERSION+"）"}).catch(function(er){ud.textContent="無法檢查更新（"+(er&&er.message||"連線失敗")+"）。目前網址："+location.href+"。請確認是從 https://帳號.github.io/倉庫/ 開啟，不是檔案或聊天室裡的連結。"})}
+ else if(g(e,"data-upd")!==null){u1("程式：檢查中…");u2("資料：檢查中…");loadD(1);fetch(location.href.split("#")[0].split("?")[0]+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){var m=t.match(/var APP_VERSION="([^"]+)"/);if(m&&m[1]!==APP_VERSION)u1('程式：有新版本 '+esc(m[1])+'　<button class="b" data-go="'+esc(m[1])+'">立即更新</button>');else u1("程式：已是最新版（"+APP_VERSION+"）")}).catch(function(er){u1(esc("程式：無法檢查更新（"+(er&&er.message||"連線失敗")+"）。目前網址："+location.href+"。請確認是從 https://帳號.github.io/倉庫/ 開啟，不是檔案或聊天室裡的連結。"))})}
  else if((v=g(e,"data-go"))!==null){sv();location.href=location.pathname+"?v="+encodeURIComponent(v)}
  else if(g(e,"data-fb")!==null){var tx=($("fbt").value||"").trim(),ux=$("upd");
   if(!tx)ux.textContent="請先寫下意見";
