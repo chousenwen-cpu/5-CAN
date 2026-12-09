@@ -64,7 +64,7 @@ a{color:var(--hd)}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var APP_VERSION="2026-12-08.2";
+var APP_VERSION="2026-12-09.1";
 var FEEDBACK_URL="https://github.com/chousenwen-cpu/5-CAN/issues"; /* 填 mailto:你的信箱 或 https://github.com/帳號/倉庫/issues 或 Google 表單網址 */
 var SCH=[
 {id:"san",n:"三論宗",d:"空觀・中道",j:["大般若經"],l:["中論","百論","十二門論"]},
@@ -72,7 +72,7 @@ var SCH=[
 {id:"hua",n:"華嚴宗",d:"法界緣起",j:["大方廣佛華嚴經","普賢行願品","淨行品"]},
 {id:"tai",n:"天台宗",d:"一心三觀",j:["妙法蓮華經"],l:["摩訶止觀","法華玄義"]},
 {id:"chan",n:"禪宗",d:"直指人心",j:["心經","楞伽經","六祖壇經"]},
-{id:"jing",n:"淨土宗",d:"信願持名",j:["無量壽經（圓教法本）","觀無量壽經","佛說阿彌陀經","大勢至菩薩念佛圓通章","普賢行願品"],l:["往生論（無量壽經優波提舍）"],y:["觀自在菩薩章","淨修捷要","寶王三昧懺（夏蓮居編）"],s:["本師釋迦牟尼佛","傳法上師","歷代淨宗祖師"],b:["阿彌陀佛"],z:["阿彌陀佛心咒","往生咒"],x:["一行三昧","般舟三昧","空","無相","無願"]},
+{id:"jing",n:"淨土宗",d:"信願持名",j:["大乘無量壽經（中本華嚴圓密頓教法本）","觀無量壽經","佛說阿彌陀經","大勢至菩薩念佛圓通章","普賢行願品"],l:["往生論（無量壽經優波提舍）"],y:["觀自在菩薩章","淨修捷要","寶王三昧懺（夏蓮居編）","觀世音菩薩發願文"],s:["本師釋迦牟尼佛","傳法上師","歷代淨宗祖師"],b:["阿彌陀佛"],z:["阿彌陀佛心咒","往生咒"],x:["一行三昧","般舟三昧","空","無相","無願"]},
 {id:"lv",n:"律宗",d:"戒・定・慧",j:["梵網經"],l:["四分律","沙彌律儀"]},
 {id:"mi",n:"密宗",d:"三密相應",j:["大日經","金剛頂經"],z:["大悲咒","楞嚴咒"]},
 {id:"shan",n:"善導傳承（七部11卷）",d:"淨土・善導傳承"},
@@ -84,8 +84,8 @@ var TK=["八一修法","一宗　專修一個宗派","一經　同一系列的�
 var RITES=["早課","普門品","金剛經","單日晚課","雙日晚課","週六課誦","週日課誦","忙時課誦","閒時課誦（較輕鬆）"];
 var PLANS=["一般","苦","樂","忙","閒","假日"];
 var U=function(i){return "https://youtu.be/"+i};
-var PRE={jing:{"早課":U("MuxxS5RTAnc"),"無量壽經（圓教法本）":U("5_LAmn5rnms"),"佛說阿彌陀經":U("NdxYt8TMdZ4"),"淨修捷要":U("1J9EhWLZNdA"),"五會地鐘念佛":U("C42XRGIt1VU"),"普賢行願品":U("IuhbitiOxEE"),"單日晚課":U("U0wsAZEC2m0"),"雙日晚課":U("U0wsAZEC2m0")},hua:{"普賢行願品":U("IuhbitiOxEE")}};
-var JING=[{s:"04:00",n:"早課"},{s:"05:00",n:"無量壽經（圓教法本）"},{s:"06:00",n:"佛說阿彌陀經"},{s:"08:00",n:"五會地鐘念佛"},{s:"12:00",n:"普賢行願品"},{s:"19:00",n:"單日晚課"},{s:"19:00",n:"雙日晚課"},{s:"20:00",n:"五會地鐘念佛"}];
+var PRE={jing:{"早課":U("MuxxS5RTAnc"),"大乘無量壽經（中本華嚴圓密頓教法本）":U("5_LAmn5rnms"),"佛說阿彌陀經":U("NdxYt8TMdZ4"),"淨修捷要":U("tMa5vzjDbPY"),"五會地鐘念佛":U("C42XRGIt1VU"),"普賢行願品":U("IuhbitiOxEE"),"單日晚課":U("U0wsAZEC2m0"),"雙日晚課":U("U0wsAZEC2m0")},hua:{"普賢行願品":U("IuhbitiOxEE")}};
+var JING=[{s:"04:00",n:"早課"},{s:"05:00",n:"大乘無量壽經（中本華嚴圓密頓教法本）"},{s:"06:00",n:"佛說阿彌陀經"},{s:"08:00",n:"五會地鐘念佛"},{s:"12:00",n:"普賢行願品"},{s:"19:00",n:"單日晚課"},{s:"19:00",n:"雙日晚課"},{s:"20:00",n:"五會地鐘念佛"}];
 var S={};try{S=JSON.parse(localStorage.getItem("z9"))||{}}catch(e){}
 ["lib","plans","cust","add","pick","my","txt"].forEach(function(k){S[k]=S[k]||{}});
 function initS(s){
@@ -95,7 +95,7 @@ function initS(s){
  PLANS.forEach(function(p){if(!S.plans[s.id][p])S.plans[s.id][p]=(s.id==="jing"&&p==="一般")?JSON.parse(JSON.stringify(JING)):[]});
  S.add[s.id]=S.add[s.id]||{};S.pick[s.id]=S.pick[s.id]||{};
  if(!S.cust[s.id])S.cust[s.id]=s.id==="jing"?["五會地鐘念佛"]:[];
- if(!S.my[s.id])S.my[s.id]=s.id==="jing"?["無量壽經（圓教法本）","佛說阿彌陀經","普賢行願品","淨修捷要"]:[];
+ if(!S.my[s.id])S.my[s.id]=s.id==="jing"?["大乘無量壽經（中本華嚴圓密頓教法本）","佛說阿彌陀經","普賢行願品","淨修捷要"]:[];
 }
 SCH.forEach(initS);
 S.custom=S.custom||{};S.order=S.order||SCH.map(function(s){return s.id});
@@ -159,6 +159,7 @@ function applyD(D){
   if(S.seen.indexOf(s.id)<0){S.seen.push(s.id);if(S.order.indexOf(s.id)<0&&S.order.length<10)S.order.push(s.id)}
  });
  applyOrd(D.order,D.orderv);
+ each(D.oldlinks,function(sid,o){if(!S.lib[sid])return;each(o,function(n,arr){var u=((D.links||{})[sid]||{})[n];if(u&&arr.indexOf(S.lib[sid][n])>=0)S.lib[sid][n]=u})});
  each(D.links,function(sid,o){if(!S.lib[sid])return;each(o,function(n,u){if(S.lib[sid][n]===undefined)S.lib[sid][n]=u})});
  each(D.texts,function(sid,o){if(!S.txt[sid])S.txt[sid]={};each(o,function(n,u){if(S.txt[sid][n]===undefined)S.txt[sid][n]=u})});
  each(D.my,function(sid,a){if(!S.my[sid])return;a.forEach(function(n){var k="m|"+sid+"|"+n;if(!S.once[k]){S.once[k]=1;if(S.my[sid].indexOf(n)<0)S.my[sid].push(n)}})});
@@ -171,7 +172,7 @@ function loadD(btn){
   if(btn)UP2="資料：已更新為 "+S.dver+"（你改過的連結和經本不會被蓋掉）";
   if(ch)render();if(btn)u2(UP2);
  }).catch(function(){if(btn)u2("資料：無法讀取 defaults.json（請確認已上傳，且是從 GitHub 網址開啟）")})}
-function cands(s,c){return s[c].concat(S.add[s.id][c]||[])}
+function cands(s,c){var a=s[c].concat(S.add[s.id][c]||[]);return a.filter(function(n,i){return a.indexOf(n)===i})}
 function names(s){
  var a=S.my[s.id].concat(Object.keys(S.pick[s.id]).map(function(k){return S.pick[s.id][k]}),RITES,S.cust[s.id]);
  PLANS.forEach(function(p){S.plans[s.id][p].forEach(function(e){a.push(e.n)})});
@@ -205,7 +206,7 @@ function home(){
   if(!any)h+='<div class="hint">今天沒有排入課程</div>';
   h+='</div>'+autoBtn();
  }else h+='<div class="hint">進入宗派，在「日課表」按「設為今日採用」，這裡就會出現今日課表。</div>';
- return h+hist()+'<div class="hint">資料只存在這台裝置的瀏覽器；朋友修改不會影響你。</div><div class="sec">備份／還原</div><div class="hint">按「產生備份」，把文字複製到 LINE 或備忘錄保存；換手機時貼回下方，按「還原」。</div><textarea id="bkt" class="in" rows="4" placeholder="備份文字"></textarea><div class="pr"><button class="b" data-bkup="1">產生備份</button><button class="b" data-rest="1">還原</button></div><div class="sec">更新與回饋</div><div class="hint">版本 '+APP_VERSION+'　資料 '+(S.dver||"內建")+'</div><div class="pr"><button class="b" data-upd="1">檢查更新</button></div><div id="upd" class="hint">'+UP1+'</div><div id="upd2" class="hint">'+UP2+'</div><textarea id="fbt" class="in" rows="3" placeholder="寫下意見或建議"></textarea><div class="pr"><button class="b" data-fb="1">意見回饋</button></div><div class="hint" style="text-align:center;margin-top:18px">© 2026 五會念佛及本師512悲願　版權所有<br>影音內容版權屬原作者與原上傳者，本 APP 僅提供連結若有不妥請來信告知，將儘速移除。</div>'}
+ return h+hist()+'<div class="hint">資料只存在這台裝置的瀏覽器；朋友修改不會影響你。</div><div class="sec">備份／還原</div><div class="hint">按「產生備份」，把文字複製到 LINE 或備忘錄保存；換手機時貼回下方，按「還原」。</div><textarea id="bkt" class="in" rows="4" placeholder="備份文字"></textarea><div class="pr"><button class="b" data-bkup="1">產生備份</button><button class="b" data-rest="1">還原</button></div><div class="sec">更新與回饋</div><div class="hint">版本 '+APP_VERSION+'　資料 '+(S.dver||"內建")+'</div><div class="pr"><button class="b" data-upd="1">檢查更新</button></div><div id="upd" class="hint">'+UP1+'</div><div id="upd2" class="hint">'+UP2+'</div><textarea id="fbt" class="in" rows="3" placeholder="寫下意見或建議"></textarea><div class="pr"><button class="b" data-fb="1">意見回饋</button></div><div class="hint" style="text-align:center;margin-top:18px">© 2026 五會念佛及本師512悲願　版權所有<br>影音內容版權屬原作者與原上傳者，本 APP 僅提供連結。</div>'}
 function school(s){
  var h='<div class="seg">';
  ["① 八一修法","② 經典","③ 我的功課","④ 日課表"].forEach(function(t,i){h+='<button class="'+(V.tab===i?"on":"")+'" data-tab="'+i+'">'+t+'</button>'});
