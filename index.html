@@ -64,7 +64,7 @@ a{color:var(--hd)}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var APP_VERSION="2026-12-09.1";
+var APP_VERSION="2026-12-09.2";
 var FEEDBACK_URL="https://github.com/chousenwen-cpu/5-CAN/issues"; /* 填 mailto:你的信箱 或 https://github.com/帳號/倉庫/issues 或 Google 表單網址 */
 var SCH=[
 {id:"san",n:"三論宗",d:"空觀・中道",j:["大般若經"],l:["中論","百論","十二門論"]},
@@ -159,6 +159,13 @@ function applyD(D){
   if(S.seen.indexOf(s.id)<0){S.seen.push(s.id);if(S.order.indexOf(s.id)<0&&S.order.length<10)S.order.push(s.id)}
  });
  applyOrd(D.order,D.orderv);
+ each(D.renames,function(sid,o){if(!S.lib[sid])return;each(o,function(a,b){var k="r|"+sid+"|"+a;if(S.once[k])return;S.once[k]=1;
+  var L=S.lib[sid];if(L[a]!==undefined){if(L[b]===undefined)L[b]=L[a];delete L[a]}
+  var T=S.txt[sid];if(T&&T[a]!==undefined){if(T[b]===undefined)T[b]=T[a];delete T[a]}
+  [S.my[sid],S.cust[sid]].forEach(function(ar){if(!ar)return;var i=ar.indexOf(a);if(i>=0){if(ar.indexOf(b)>=0)ar.splice(i,1);else ar[i]=b}});
+  each(S.plans[sid],function(p,arr){arr.forEach(function(e){if(e.n===a)e.n=b})});
+  each(S.pick[sid],function(c,v){if(v===a)S.pick[sid][c]=b});
+  each(S.add[sid],function(c,ar){var i=ar.indexOf(a);if(i>=0)ar[i]=b})})});
  each(D.oldlinks,function(sid,o){if(!S.lib[sid])return;each(o,function(n,arr){var u=((D.links||{})[sid]||{})[n];if(u&&arr.indexOf(S.lib[sid][n])>=0)S.lib[sid][n]=u})});
  each(D.links,function(sid,o){if(!S.lib[sid])return;each(o,function(n,u){if(S.lib[sid][n]===undefined)S.lib[sid][n]=u})});
  each(D.texts,function(sid,o){if(!S.txt[sid])S.txt[sid]={};each(o,function(n,u){if(S.txt[sid][n]===undefined)S.txt[sid][n]=u})});
