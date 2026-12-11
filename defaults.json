@@ -21,19 +21,19 @@
    "d": "信願持名",
    "j": [
     "大乘無量壽經（中本華嚴圓密頓教法本）",
+    "淨空老法師讀誦 大乘無量壽經（新版）",
     "觀無量壽經",
     "佛說阿彌陀經",
     "大勢至菩薩念佛圓通章",
     "普賢行願品",
     "觀自在菩薩章",
-    "淨空老法師讀誦 無量壽經（新版）"
    ],
    "l": [
     "往生論（無量壽經優波提舍）"
    ],
    "y": [
     "觀自在菩薩章",
-    "淨修捷要",
+    "淨修捷要（夏蓮居編）",
     "寶王三昧懺（夏蓮居編）",
     "觀世音菩薩發願文"
    ],
@@ -53,9 +53,9 @@
     "一行三昧",
     "般舟三昧",
     "念佛三昧",
-    "空",
-    "無相",
-    "無願"
+    "空 法門",
+    "無相 法門",
+    "無願 法門"
    ]
   },
   {
@@ -145,8 +145,8 @@
   },
   {
    "id": "shan",
-   "n": "善導傳承（七部11卷）",
-   "d": "淨土・善導傳承",
+   "n": "善導（七部11卷）傳承",
+   "d": "善導傳承，不滲後人講法",
    "l": [
     "觀無量壽佛經四帖疏",
     "觀念阿彌陀佛相海三昧功德法門",
@@ -159,14 +159,14 @@
   },
   {
    "id": "ci",
-   "n": "慈濟宗",
-   "d": "先安住實相（佛號），再定善散善",
+   "n": "慈濟",
+   "d": "先安住實相（佛號），再定善散善迴向往生，往生後即乘願再來追隨本師",
    "j": [
     "無量義經",
     "妙法蓮華經",
     "悲華經（本師512悲願志業）",
     "地藏經",
-    "大乘無量壽經"
+    "大乘無量壽經（中本華嚴圓密頓教法本）"
    ],
    "y": [
     "佛陀（電視劇）-28",
@@ -179,7 +179,7 @@
    "早課": "https://youtu.be/MuxxS5RTAnc",
    "大乘無量壽經（中本華嚴圓密頓教法本）": "https://youtu.be/5_LAmn5rnms",
    "佛說阿彌陀經": "https://youtu.be/NdxYt8TMdZ4",
-   "淨修捷要": "https://youtu.be/tMa5vzjDbPY",
+   "淨修捷要（夏蓮居編）": "https://youtu.be/tMa5vzjDbPY",
    "五會地鐘念佛": "https://youtu.be/C42XRGIt1VU",
    "普賢行願品": "https://youtu.be/IuhbitiOxEE",
    "單日晚課": "https://youtu.be/U0wsAZEC2m0",
@@ -190,14 +190,14 @@
    "觀世音菩薩發願文": "https://youtu.be/S1xtb9-29aw",
    "大勢至菩薩念佛圓通章": "https://youtu.be/Lb2K21yY7Z4",
    "觀無量壽經": "https://youtu.be/5thrMV19UtM",
-   "淨空老法師讀誦 無量壽經（新版）": "https://youtu.be/Xr9K8oKxtLI"
+   "淨空老法師讀誦 大乘無量壽經（新版）": "https://youtu.be/Xr9K8oKxtLI"
   },
   "hua": {
    "普賢行願品": "https://youtu.be/IuhbitiOxEE",
    "妄盡還源觀": "https://chousenwen-cpu.github.io/myapp/"
   },
   "ci": {
-   "大乘無量壽經": "https://youtu.be/5_LAmn5rnms",
+   "大乘無量壽經（中本華嚴圓密頓教法本）": "https://youtu.be/5_LAmn5rnms",
    "悲華經（本師512悲願志業）": "https://youtu.be/rgeaMbCdwLQ",
    "佛陀（電視劇）-28": "https://www.facebook.com/share/p/1CZZkZfWcD/",
    "佛陀（電視劇）-29": "https://www.facebook.com/share/p/1Vie2ALWc5/"
@@ -209,7 +209,7 @@
    "大乘無量壽經（中本華嚴圓密頓教法本）",
    "佛說阿彌陀經",
    "普賢行願品",
-   "淨修捷要"
+   "淨修捷要（夏蓮居編）"
   ]
  },
  "cust": {
@@ -270,7 +270,7 @@
  "orderv": "1",
  "oldlinks": {
   "jing": {
-   "淨修捷要": [
+   "淨修捷要（夏蓮居編）": [
     "https://youtu.be/1J9EhWLZNdA",
     "https://youtu.be/1J9EhWLZNdA?si=H6Usvi7fHjoIPa8v"
    ]
