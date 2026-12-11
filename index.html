@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>每日修學 · 八一修法</title>
 <meta name="copyright" content="© 2026 五會念佛及本師512悲願 版權所有">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231668c8'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='white'%3E佛%3C/text%3E%3C/svg%3E">
 <!-- © 2026 五會念佛及本師512悲願 版權所有。未經授權不得轉載、修改或重新發布。 -->
 <style>
 :root{--bg:#e9eef5;--card:#fff;--ink:#1d2733;--mute:#6b7785;--hd:#1668c8;--acc:#c9731a;--line:#d3dce8;--fill:#f1f4f8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -147,7 +148,7 @@ function applyOrd(ids,v){if(!ids||!v||S.ordv===v)return;
  var cus=S.order.filter(function(id){return S.custom[id]});
  var keep=ids.filter(function(id){return rm.indexOf(id)<0&&sch(id)});
  S.order=keep.slice(0,Math.max(0,10-cus.length)).concat(cus);S.ordv=v}
-function warn(){var h=(location.hostname||"").toLowerCase();if(!h||h==="localhost"||h.indexOf("claude")>=0||h==="chousenwen-cpu.github.io")return "";return '<div class="card" style="border-color:#c33"><b>注意</b>：目前不是官方網址，內容可能被修改。官方版本請見 https://chousenwen-cpu.github.io/5-CAN/</div>'}
+function warn(){var h=(location.hostname||"").toLowerCase();if(!h||h==="localhost"||h==="127.0.0.1"||h==="::1"||h.indexOf("claude")>=0||h==="chousenwen-cpu.github.io")return "";return '<div class="card" style="border-color:#c33"><b>注意</b>：目前不是官方網址，內容可能被修改。官方版本請見 https://chousenwen-cpu.github.io/5-CAN/</div>'}
 var UP1="",UP2="";function u1(h){UP1=h;if($("upd"))$("upd").innerHTML=h}
 function u2(h){UP2=h;if($("upd2"))$("upd2").innerHTML=h}
 function each(o,f){Object.keys(o||{}).forEach(function(k){f(k,o[k])})}
