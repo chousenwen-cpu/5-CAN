@@ -64,7 +64,7 @@ a{color:var(--hd)}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var APP_VERSION="2026-12-11.1";
+var APP_VERSION="2026-12-11.2";
 var FEEDBACK_URL="https://github.com/chousenwen-cpu/5-CAN/issues"; /* 填 mailto:你的信箱 或 https://github.com/帳號/倉庫/issues 或 Google 表單網址 */
 var SCH=[
 {id:"hua",n:"華嚴宗",d:"法界緣起",j:["大方廣佛華嚴經", "普賢行願品", "淨行品"],l:["妄盡還源觀"]},
@@ -111,23 +111,25 @@ function dk(ts){var d=new Date(ts);return d.getFullYear()+"-"+("0"+(d.getMonth()
 function dayOf(k){var D=S.tm.days;return D[k]=D[k]||{use:0,away:0,unaware:0,rest:0,n:0,best:0,seg:[]}}
 function fm(ms){var s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" 小時 "+m+" 分":m?m+" 分 "+s%60+" 秒":s+" 秒"}
 function cl(ms){var s=Math.floor(ms/1000);return ("0"+Math.floor(s/3600)).slice(-2)+":"+("0"+Math.floor(s%3600/60)).slice(-2)+":"+("0"+s%60).slice(-2)}
-function sw(m,ts){ts=ts||Date.now();var c=S.tm.cur,dur=Math.max(0,ts-c.t0);
- if(c.mode!=="idle"&&dur>0){var d=dayOf(dk(c.t0));d[c.mode]+=dur;if(c.mode==="use"&&dur>d.best)d.best=dur;if(d.seg.length<300)d.seg.push([c.t0,ts,c.mode])}
- if(m==="use"&&(c.mode==="away"||c.mode==="unaware"))dayOf(dk(ts)).n++;
+var GAP=600000;/* 離開未滿這麼久（毫秒）回來，用功計時接續不清零 */
+function disp(c,n){var ss=S.tm.ses;return c.mode==="use"&&ss?ss.use+(n-c.t0):n-c.t0}
+function sw(m,ts){ts=ts||Date.now();var c=S.tm.cur,dur=Math.max(0,ts-c.t0),ss=S.tm.ses||(S.tm.ses={use:0,end:0});
+ if(c.mode!=="idle"&&dur>0){var d=dayOf(dk(c.t0));d[c.mode]+=dur;if(c.mode==="use"){ss.use+=dur;ss.end=ts;if(ss.use>d.best)d.best=ss.use}if(d.seg.length<300)d.seg.push([c.t0,ts,c.mode])}
+ if(m==="use"){if(c.mode==="away"||c.mode==="unaware"){dayOf(dk(ts)).n++;if(ts-ss.end>GAP)ss.use=0}else if(c.mode!=="use")ss.use=0}
  S.tm.cur={mode:m,t0:ts,last:ts};wl(m==="use");sv()}
 function tot(k){var d=Object.assign({use:0,away:0,unaware:0,rest:0,n:0,best:0,seg:[]},S.tm.days[k]),c=S.tm.cur;
- if(c.mode!=="idle"&&dk(c.t0)===k){var x=Date.now()-c.t0;d[c.mode]+=x;if(c.mode==="use"&&x>d.best)d.best=x}return d}
+ if(c.mode!=="idle"&&dk(c.t0)===k){var x=Date.now()-c.t0;d[c.mode]+=x;if(c.mode==="use"){var y=(S.tm.ses?S.tm.ses.use:0)+x;if(y>d.best)d.best=y}}return d}
 function sumRow(d){var a=d.away+d.unaware,all=d.use+a;return "用功 "+fm(d.use)+"　最長連續 "+fm(d.best)+"　覺察 "+d.n+" 次<br>離開 "+fm(d.away)+"　回神 "+fm(d.unaware)+"　分心合計 "+fm(a)+(all?"　用功佔 "+Math.round(d.use*100/all)+"%":"")}
 function bar(d){var sg=(d.seg||[]).slice(),c=S.tm.cur,n=Date.now();if(c.mode!=="idle"&&dk(c.t0)===dk(n))sg.push([c.t0,n,c.mode]);
  if(!sg.length)return "";var col={use:"#4f9a4a",away:"#9aa5b1",unaware:"#e0954a",rest:"#7fb2e5"},p=sg[0][0],h='<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--fill);margin:10px 0 4px">';
  sg.forEach(function(s){if(s[0]>p)h+='<i style="flex:'+(s[0]-p)+'"></i>';h+='<i style="flex:'+(s[1]-s[0])+';background:'+col[s[2]]+'"></i>';p=s[1]});
  return h+'</div><div class="hint" style="margin:0"><span style="color:#4f9a4a">■</span> 用功　<span style="color:#9aa5b1">■</span> 離開　<span style="color:#e0954a">■</span> 回神　<span style="color:#7fb2e5">■</span> 休息</div>'}
 function timerCard(){var c=S.tm.cur,d=tot(dk(Date.now()));
- return '<div class="sec">覺察計時</div><div class="card" style="text-align:center"><div id="tmr" style="font-size:28px;font-variant-numeric:tabular-nums">'+NM[c.mode]+(c.mode==="idle"?"":" "+cl(Date.now()-c.t0))+'</div><button class="pb" data-aw="1" style="background:var(--hd);color:#fff;font-size:20px">'+(c.mode==="use"?"✔ 用功日課中":"用功日課")+'</button><div class="pr"><button class="b" data-tr="1">休息</button><button class="b" data-te="1">結束今日修學</button></div>'+bar(d)+'<div class="hint" style="text-align:left"><b>今日結算</b><br>'+sumRow(d)+'</div></div>'}
+ return '<div class="sec">覺察計時</div><div class="card" style="text-align:center"><div id="tmr" style="font-size:28px;font-variant-numeric:tabular-nums">'+NM[c.mode]+(c.mode==="idle"?"":" "+cl(disp(c,Date.now())))+'</div><button class="pb" data-aw="1" style="background:var(--hd);color:#fff;font-size:20px">'+(c.mode==="use"?"✔ 用功日課中":"用功日課")+'</button><div class="pr"><button class="b" data-tr="1">休息</button><button class="b" data-te="1">結束今日修學</button></div>'+bar(d)+'<div class="hint" style="text-align:left"><b>今日結算</b><br>'+sumRow(d)+'</div></div>'}
 function pend(){var k=dk(Date.now()),h="";Object.keys(S.tm.days).sort().reverse().forEach(function(x){if(x<k&&!S.tm.settled[x]&&h.length<1500)h+='<div class="card"><b>'+x+' 每日結算</b><div class="hint">'+sumRow(S.tm.days[x])+'</div><button class="b" data-tok="'+x+'">知道了</button></div>'});return h}
 function hist(){var ks=Object.keys(S.tm.days).sort().reverse().slice(0,7);if(!ks.length)return "";var h='<div class="sec">近日記錄</div>';ks.forEach(function(k){h+='<div class="r"><b>'+k+'</b><div class="hint">'+sumRow(tot(k))+'</div></div>'});return h}
-function showOv(t){var o=$("ov");o.innerHTML='<div class="card" style="text-align:center;max-width:340px"><div class="sec">你回來了</div>'+(t>5000?'<div>離開了 '+fm(t)+'</div>':'')+'<div class="hint">提起覺察，回到用功</div><button class="pb" data-aw="1" style="background:var(--hd);color:#fff;font-size:18px">提起覺察，繼續用功</button><div class="pr"><button class="b" data-tr="1">休息</button><button class="b" data-te="1">結束今日修學</button></div></div>';o.hidden=false}
-function tmBoot(){S.tm=S.tm||{};S.tm.days=S.tm.days||{};S.tm.settled=S.tm.settled||{};S.tm.cur=S.tm.cur||{mode:"idle",t0:Date.now(),last:Date.now()};
+function showOv(t){var o=$("ov");o.innerHTML='<div class="card" style="text-align:center;max-width:340px"><div class="sec">你回來了</div>'+(t>5000?'<div>離開了 '+fm(t)+'</div>':'')+'<div class="hint">提起覺察，回到用功</div>'+(S.tm.ses&&S.tm.ses.use?'<div class="hint">離開未滿 10 分鐘就按下去，用功計時會接續（目前累計 '+cl(S.tm.ses.use)+'）</div>':'')+'<button class="pb" data-aw="1" style="background:var(--hd);color:#fff;font-size:18px">提起覺察，繼續用功</button><div class="pr"><button class="b" data-tr="1">休息</button><button class="b" data-te="1">結束今日修學</button></div></div>';o.hidden=false}
+function tmBoot(){S.tm=S.tm||{};S.tm.days=S.tm.days||{};S.tm.settled=S.tm.settled||{};S.tm.cur=S.tm.cur||{mode:"idle",t0:Date.now(),last:Date.now()};S.tm.ses=S.tm.ses||{use:0,end:0};
  var c=S.tm.cur,n=Date.now();
  if(c.mode==="use"&&n-c.last>20000){var t=n-c.last;sw("away",c.last);sw("unaware",n);showOv(t)}
  else if(c.mode==="away"){var t2=n-c.t0;sw("unaware",n);showOv(t2)}
@@ -137,8 +139,8 @@ function tmBoot(){S.tm=S.tm||{};S.tm.days=S.tm.days||{};S.tm.settled=S.tm.settle
   else if(c.mode==="away"){var t=Date.now()-c.t0;sw("unaware");showOv(t);render()}
   else if(c.mode==="use")wl(true)});
  setInterval(function(){var c=S.tm.cur,n=Date.now(),t=$("tmr"),ch=$("chip");
-  if(t)t.textContent=NM[c.mode]+(c.mode==="idle"?"":" "+cl(n-c.t0));
-  if(c.mode==="idle")ch.hidden=true;else{ch.hidden=false;ch.innerHTML='<span class="dot"></span>'+NM[c.mode]+" "+cl(n-c.t0)}
+  if(t)t.textContent=NM[c.mode]+(c.mode==="idle"?"":" "+cl(disp(c,n)));
+  if(c.mode==="idle")ch.hidden=true;else{ch.hidden=false;ch.innerHTML='<span class="dot"></span>'+NM[c.mode]+" "+cl(disp(c,n))}
   if(c.mode==="use"&&!document.hidden&&n-c.last>=5000){c.last=n;sv()}},1000)}
 function applyOrd(ids,v){if(!ids||!v||S.ordv===v)return;
  var rm=["san","fa","hua","tai","chan","jing","lv","mi"].filter(function(id){return S.order.indexOf(id)<0});
